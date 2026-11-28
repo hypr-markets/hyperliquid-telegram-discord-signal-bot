@@ -69,6 +69,8 @@ export interface HyprApi {
   resetPractice(): Promise<void>;
   open(url: string): Promise<void>;
   checkUpdate(): Promise<UpdateInfo | null>;
+  /** Runs the app's own settings check on a config (the saved one when omitted). Empty means ready to start. */
+  validate(config?: Record<string, unknown>): Promise<string[]>;
   on(event: "status", cb: (s: EngineStatus) => void): () => void;
   on(event: "log", cb: (l: LogEntry) => void): () => void;
   on(event: "connection", cb: (c: Connection) => void): () => void;
@@ -76,3 +78,25 @@ export interface HyprApi {
 }
 
 export const TERMS_VERSION = 1;
+
+/** The family of free Hypr Markets desktop apps, for the "More free tools" menu and links back to each page. */
+export interface ToolInfo {
+  id: string;
+  name: string;
+  slug: string;
+  blurb: string;
+}
+
+export const TOOLS: ToolInfo[] = [
+  { id: "grid-bot", name: "Hypr Grid Bot", slug: "hyperliquid-grid-bot", blurb: "Buy low and sell high inside a price range" },
+  { id: "copy-trader", name: "Hypr Copy Trader", slug: "hyperliquid-copy-trading-bot", blurb: "Mirror another wallet or vault at your size" },
+  { id: "trading-bot", name: "Hypr Trading Bot", slug: "hyperliquid-trading-bot", blurb: "EMA cross, RSI, breakout or DCA rules" },
+  { id: "martingale-bot", name: "Hypr Martingale Bot", slug: "hyperliquid-martingale-bot", blurb: "DCA cycles with safety orders" },
+  { id: "basket-rebalancer", name: "Hypr Basket Rebalancer", slug: "hyperliquid-portfolio-rebalancer", blurb: "Hold a fixed mix of coins, rebalanced" },
+  { id: "funding-arb", name: "Hypr Funding Arbitrage", slug: "hyperliquid-funding-rate-arbitrage-bot", blurb: "Collect funding with a spot + perp hedge" },
+  { id: "signal-follower", name: "Hypr Signal Follower", slug: "hyperliquid-signal-bot", blurb: "Trade signals from Telegram, Discord or a webhook" },
+];
+
+export const SITE_HOME = "https://hypr.markets";
+export const TOOLS_HUB = "https://app.hypr.markets/downloads";
+export const toolUrl = (slug: string) => `https://app.hypr.markets/tools/${slug}`;

@@ -1,7 +1,31 @@
-# Hypr Signal Follower
+<!-- hypr:header -->
+<p align="center">
+  <a href="https://hypr.markets?utm_source=github&utm_medium=signal-follower&utm_campaign=readme&utm_content=logo"><img src="docs/hypr-markets-logo.png" alt="Hypr Markets" width="72" height="72"></a>
+</p>
 
-A free desktop app for Mac, Windows and Linux that reads trade signals from a Telegram or Discord channel (or a
-local webhook) and places them on Hyperliquid perps, inside limits you set. Made by Hypr Markets. MIT licensed.
+<h1 align="center">Hyperliquid Telegram & Discord Signal Bot</h1>
+
+<p align="center"><b>Auto-trade Telegram and Discord signals on Hyperliquid.</b><br>Free and open source, for Mac, Windows and Linux. Made by <a href="https://hypr.markets?utm_source=github&utm_medium=signal-follower&utm_campaign=readme&utm_content=byline">Hypr Markets</a>.</p>
+
+<p align="center">
+  <a href="https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/hypr-markets/hyperliquid-telegram-discord-signal-bot?label=release&color=9ABFBB"></a>
+  <a href="https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/hypr-markets/hyperliquid-telegram-discord-signal-bot/total?color=8FB3D4"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-30343C">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-30343C"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot/releases/latest/download/Hypr-Signal-Follower-mac.dmg"><b>Download for Mac</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot/releases/latest/download/Hypr-Signal-Follower-windows-setup.exe"><b>Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot/releases/latest/download/Hypr-Signal-Follower-linux.AppImage">Linux</a> &nbsp;·&nbsp;
+  <a href="https://app.hypr.markets/tools/hyperliquid-signal-bot?utm_source=github&utm_medium=signal-follower&utm_campaign=readme&utm_content=title">Website</a>
+</p>
+
+<p align="center"><img src="docs/screenshot-dashboard.png" alt="Hyperliquid Telegram & Discord Signal Bot dashboard running in practice mode" width="900"></p>
+<!-- /hypr:header -->
+
+
+
 
 ## What it does
 
@@ -113,9 +137,9 @@ signals on that coin are skipped).
 
 ## Download
 
-- Mac: [Hypr-Signal-Follower-mac.dmg](https://github.com/hypr-markets/hypr-signal-follower/releases/latest/download/Hypr-Signal-Follower-mac.dmg)
-- Windows: [Hypr-Signal-Follower-windows-setup.exe](https://github.com/hypr-markets/hypr-signal-follower/releases/latest/download/Hypr-Signal-Follower-windows-setup.exe)
-- Linux: [Hypr-Signal-Follower-linux.AppImage](https://github.com/hypr-markets/hypr-signal-follower/releases/latest/download/Hypr-Signal-Follower-linux.AppImage)
+- Mac: [Hypr-Signal-Follower-mac.dmg](https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot/releases/latest/download/Hypr-Signal-Follower-mac.dmg)
+- Windows: [Hypr-Signal-Follower-windows-setup.exe](https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot/releases/latest/download/Hypr-Signal-Follower-windows-setup.exe)
+- Linux: [Hypr-Signal-Follower-linux.AppImage](https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot/releases/latest/download/Hypr-Signal-Follower-linux.AppImage)
 
 The builds are not code-signed yet. On Windows, if SmartScreen warns you, choose **More info**, then **Run anyway**.
 On a Mac, open the app once, choose **Done** when macOS says it cannot verify it, then go to **System Settings >
@@ -128,15 +152,9 @@ You approve that key once on [app.hypr.markets/tools/connect](https://app.hypr.m
 wallet. A trading key can place and cancel orders but **cannot withdraw** your funds. You can remove it at any time on
 Hyperliquid. Bot tokens and the webhook secret are stored encrypted the same way.
 
-## Fees
-
-Every live order includes the **0.05% Hypr Markets builder fee** (builder address
-`0xeA6Ffd17204a06133a91482B15A185CfAD5E743a`), on top of Hyperliquid's own trading fees. It keeps this app free. You
-approve the fee when you connect, and the app shows the fees paid. Practice mode charges nothing real.
-
 ## Practice mode
 
-Practice mode uses live Hyperliquid prices and pretend money, with Hyperliquid's fees and the builder fee included.
+Practice mode uses live Hyperliquid prices and pretend money, with Hyperliquid's fees included.
 Nothing is signed or sent. Run your signal source in practice mode first and check on the activity table how each
 message was read before you go live.
 
@@ -162,6 +180,23 @@ Tests: `npx vitest run apps/signal-follower`.
   positions or set new stops yourself, or turn on closing positions on stop in the safety settings.
 - Messages that arrive while the app is closed are skipped if they are older than your age limit.
 - Nothing here is financial advice. Past signals do not predict future results.
+
+<!-- hypr:more -->
+## Screenshots
+
+<p align="center"><img src="docs/screenshot-welcome.png" alt="Welcome screen: practice mode or connect your Hyperliquid account" width="900"></p>
+
+## More free Hyperliquid tools by Hypr Markets
+
+- [Hyperliquid Grid Bot](https://github.com/hypr-markets/hyperliquid-grid-bot): free grid trading bot for Hyperliquid perps and spot.
+- [Hyperliquid Copy Trading Bot](https://github.com/hypr-markets/hyperliquid-copy-trading-bot): copy any Hyperliquid wallet or vault automatically.
+- [Hyperliquid Trading Bot](https://github.com/hypr-markets/hyperliquid-trading-bot): EMA cross, RSI, breakout and DCA strategies with stop-loss and take-profit.
+- [Hyperliquid Martingale & DCA Bot](https://github.com/hypr-markets/hyperliquid-martingale-dca-bot): safety orders, a take-profit that follows the average, and a stop-loss.
+- [Hyperliquid Portfolio Rebalancer](https://github.com/hypr-markets/hyperliquid-portfolio-rebalancer): hold a target crypto mix and rebalance automatically.
+- [Hyperliquid Funding Rate Arbitrage Bot](https://github.com/hypr-markets/hyperliquid-funding-rate-arbitrage-bot): delta-neutral spot long + perp short that collects funding.
+
+All apps, guides and calculators: [hypr.markets](https://hypr.markets?utm_source=github&utm_medium=signal-follower&utm_campaign=readme&utm_content=more) · [Free Hyperliquid tools](https://app.hypr.markets/downloads?utm_source=github&utm_medium=signal-follower&utm_campaign=readme&utm_content=more) · [Hyperliquid calculators](https://app.hypr.markets/tools?utm_source=github&utm_medium=signal-follower&utm_campaign=readme&utm_content=more)
+<!-- /hypr:more -->
 
 ## License
 

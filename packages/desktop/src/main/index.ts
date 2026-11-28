@@ -179,7 +179,7 @@ export function runApp<C extends object>(def: AppDefinition<C>, opts: RunOptions
       if (engine?.running) return { ok: false, error: "The bot is already running." };
       if (settings.mode === "live") {
         await refreshConnection();
-        if (connection.state !== "ready") return { ok: false, error: "Connect your Hyperliquid account and approve the fee first." };
+        if (connection.state !== "ready") return { ok: false, error: "Finish connecting your Hyperliquid account first (both approvals on the connect page)." };
       }
       engine = buildEngine();
       await engine.start(settings.config, settings.risk);
@@ -215,20 +215,25 @@ export function runApp<C extends object>(def: AppDefinition<C>, opts: RunOptions
 
   // ── Window ───────────────────────────────────────────────────────────────
   function createWindow() {
+    // Screenshot runs size the page itself (not the outer frame) so every capture has the same logical size.
+    const shotSize = process.env.HYPR_SCREENSHOT ? (process.env.HYPR_SCREENSHOT_SIZE ?? "1280x820").split("x").map(Number) : null;
     win = new BrowserWindow({
-      width: 1280,
-      height: 820,
+      width: shotSize?.[0] || 1280,
+      height: shotSize?.[1] || 820,
+      useContentSize: !!shotSize,
       minWidth: 960,
       minHeight: 640,
       title: def.name,
-      backgroundColor: "#121418",
+      backgroundColor: "#191C22",
       show: false,
       autoHideMenuBar: true,
       webPreferences: { preload: join(__dirname, "preload.cjs"), contextIsolation: true, sandbox: true, nodeIntegration: false },
     });
     if (process.env.HYPR_SCREENSHOT) {
-      // Test hook: render, optionally run a script in the page, save a PNG, quit. Used by scripts/screenshot.mjs.
+      // Test hook: render, optionally run a script in the page, save a PNG, quit. Used by scripts/screenshots.mjs (HYPR_SCREENSHOT_SIZE sets the page size, default 1280x820).
       win.webContents.once("did-finish-load", () => {
+        // A hidden window paints rarely, so entrance animations would be caught on their first frame.
+        void win?.webContents.insertCSS("*, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }");
         setTimeout(async () => {
           try {
             if (process.env.HYPR_SCREENSHOT_JS) await win!.webContents.executeJavaScript(process.env.HYPR_SCREENSHOT_JS);
@@ -383,6 +388,16 @@ export function runApp<C extends object>(def: AppDefinition<C>, opts: RunOptions
   });
   ipcMain.handle("open", (_e, url: string) => {
     if (/^https:\/\//.test(url)) return shell.openExternal(url);
+  });
+  ipcMain.handle("validate", async (_e, config?: Partial<C>): Promise<string[]> => {
+    const m = settings.mode === "paper" ? markets.mainnet : markets[settings.network];
+    try {
+      await m.load();
+      return await def.validate({ ...def.defaults, ...settings.config, ...(config ?? {}) } as C, m);
+    } catch (e) {
+      // Market data is missing (offline): say so instead of pretending the settings are fine.
+      return [`Could not check the settings: ${(e as Error).message}`];
+    }
   });
   ipcMain.handle("checkUpdate", async (): Promise<UpdateInfo | null> => {
     try {

@@ -1,7 +1,7 @@
 {
-  "name": "hypr-signal-follower",
+  "name": "hyperliquid-telegram-discord-signal-bot",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Free Hyperliquid signal follower for Telegram, Discord and webhooks, for Mac, Windows and Linux by Hypr Markets",
   "license": "MIT",
   "type": "module",

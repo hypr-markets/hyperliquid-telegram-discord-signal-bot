@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld("hypr", {
   resetPractice: () => ipcRenderer.invoke("resetPractice"),
   open: (url: string) => ipcRenderer.invoke("open", url),
   checkUpdate: () => ipcRenderer.invoke("checkUpdate"),
+  validate: (config?: unknown) => ipcRenderer.invoke("validate", config),
   on: (event: string, cb: (payload: unknown) => void) => {
     if (!["status", "log", "connection", "settings"].includes(event)) return () => undefined;
     const fn = (_e: unknown, payload: unknown) => cb(payload);

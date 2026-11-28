@@ -48,7 +48,7 @@ export const signalApp: AppDefinition<SignalConfig> = {
     { key: "leverage", label: "Leverage", type: "number", unit: "×", min: 1, max: 50, step: 1, group: "Size", help: "Used when the signal names none." },
     { key: "useSignalLeverage", label: "Use the signal's leverage", type: "toggle", group: "Size", help: "Always cut down to your highest leverage." },
     { key: "maxLeverage", label: "Highest leverage", type: "number", unit: "×", min: 1, max: 50, step: 1, group: "Size" },
-    { key: "maxPositions", label: "Most open signal positions", type: "number", min: 1, max: 50, step: 1, group: "Size", help: "New signals are skipped while this many are open." },
+    { key: "maxPositions", label: "Max open signal positions", type: "number", min: 1, max: 50, step: 1, group: "Size", help: "New signals are skipped while this many are open." },
     {
       key: "entryMode",
       label: "Entry",
