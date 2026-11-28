@@ -22,6 +22,13 @@ jobs:
       - run: npm ci
       - run: npx tsc -p tsconfig.json --noEmit
       - run: npx vitest run
+      # Create the release once, before the three builds start: when each build created it, two could race and
+      # make two releases with the same tag (one of them missing installers).
+      - name: Create the release
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "${GITHUB_REF_NAME#v}" --generate-notes
 
   build:
     needs: test
