@@ -1,0 +1,70 @@
+{
+  "name": "hypr-signal-follower",
+  "productName": "Hypr Signal Follower",
+  "version": "0.1.0",
+  "description": "Free Hyperliquid signal follower for Telegram, Discord and webhooks, for Mac, Windows and Linux by Hypr Markets",
+  "author": "Hypr Markets",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main.cjs",
+  "repository": "hypr-markets/hypr-signal-follower",
+  "homepage": "https://app.hypr.markets/tools/hyperliquid-signal-bot",
+  "build": {
+    "appId": "markets.hypr.signal-follower",
+    "productName": "Hypr Signal Follower",
+    "electronVersion": "38.2.2",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "artifactName": "Hypr-Signal-Follower-${os}-${arch}.${ext}",
+    "mac": {
+      "category": "public.app-category.finance",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "Hypr-Signal-Follower-mac.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Hypr-Signal-Follower-windows-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Finance",
+      "artifactName": "Hypr-Signal-Follower-linux.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "hypr-markets",
+      "repo": "hypr-signal-follower",
+      "releaseType": "release"
+    }
+  }
+}

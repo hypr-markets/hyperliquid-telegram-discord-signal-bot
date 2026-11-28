@@ -1,0 +1,39 @@
+{
+  "name": "hypr-signal-follower",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Free Hyperliquid signal follower for Telegram, Discord and webhooks, for Mac, Windows and Linux by Hypr Markets",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/signal-follower"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/build-app.mjs signal-follower --renderer",
+    "start": "node scripts/build-app.mjs signal-follower --renderer && electron apps/signal-follower",
+    "package": "node scripts/build-app.mjs signal-follower --renderer --package"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^4.7.0",
+    "discord.js": "14.22.1",
+    "electron": "^38.2.2",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.10",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "telegram": "2.26.22",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.6",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

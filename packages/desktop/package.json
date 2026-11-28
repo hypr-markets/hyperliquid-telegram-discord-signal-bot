@@ -1,0 +1,7 @@
+{
+  "name": "@hypr/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@hypr/core": "0.1.0" }
+}

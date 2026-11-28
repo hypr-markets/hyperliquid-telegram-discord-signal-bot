@@ -1,0 +1,52 @@
+# Builds the Mac, Windows and Linux installers and attaches them to a GitHub release.
+# Push a tag like v0.1.0 (matching package.json "version" of the app) to publish.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -p tsconfig.json --noEmit
+      - run: npx vitest run
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-app.mjs signal-follower --renderer --package ${{ startsWith(github.ref, 'refs/tags/') && '--publish' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        with:
+          name: installers-${{ matrix.os }}
+          path: |
+            apps/signal-follower/release/*.dmg
+            apps/signal-follower/release/*.exe
+            apps/signal-follower/release/*.AppImage
+          if-no-files-found: error
